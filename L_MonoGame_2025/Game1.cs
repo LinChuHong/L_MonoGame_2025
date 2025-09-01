@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using System.IO.Ports;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -8,6 +10,12 @@ public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
+    
+    SerialPort MySP = new SerialPort("COM3", 115200);
+
+
+
+
 
     public Game1()
     {
@@ -34,6 +42,13 @@ public class Game1 : Game
     {
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
+        if (Keyboard.GetState().IsKeyDown(Keys.D1))
+        {
+            Console.WriteLine("D1 key is pressed.");
+        }
+        
+
+        
 
         // TODO: Add your update logic here
 
